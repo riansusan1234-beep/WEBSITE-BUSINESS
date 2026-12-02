@@ -1,0 +1,76 @@
+/* Colours, fonts and Bootstrap theme variables: Bootstrap reads these, so they re-colour the whole site */
+:root {
+  --cream: #FBF4EE;
+  --blush: #F5E3DD;
+  --rose: #A5524F;
+  --rose-dark: #843F3D;
+  --ink: #3A3A3A;
+  --muted: #5E5A58;
+  --line: #E0CFC8;
+  --bs-body-bg: var(--cream);
+  --bs-body-bg-rgb: 251, 244, 238;
+  --bs-body-color: var(--ink);
+  --bs-body-color-rgb: 58, 58, 58;
+  --bs-body-font-family: "Nunito Sans", Arial, sans-serif;
+  --bs-body-font-size: 1.0625rem;
+  --bs-heading-color: var(--ink);
+  --bs-link-color-rgb: 165, 82, 79;
+  --bs-link-hover-color-rgb: 132, 63, 61;
+  --bs-border-color: var(--line);
+}
+
+/* Headings and links: serif headings, visible keyboard outline */
+h1, h2, h3, .h3, .h4, .display-3, .navbar-brand { font-family: "Cormorant Garamond", Georgia, serif; overflow-wrap: anywhere; }
+h1, .display-3 { font-weight: 700; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.measure { max-width: 65ch; }
+.note, .card p { color: var(--muted); }
+
+/* Navigation bar (#nav): Bootstrap navbar with the shop colours */
+.navbar { --bs-navbar-brand-color: var(--ink); --bs-navbar-brand-hover-color: var(--rose); background: var(--cream); border-bottom: 1px solid var(--line); }
+.navbar-brand { display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-weight: 700; }
+.navbar-brand img { object-fit: cover; }
+.navbar-nav { --bs-nav-link-color: var(--muted); --bs-nav-link-hover-color: var(--rose); }
+.navbar .nav-link { display: flex; align-items: center; min-height: 44px; }
+.navbar .nav-link[aria-current="page"] { color: var(--rose); text-decoration: underline; }
+.navbar-toggler { min-width: 44px; min-height: 44px; border-color: var(--line); }
+
+/* Buttons: filled rose for the main action, outlined for the second action */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; font-weight: 600; }
+.btn-brand { --bs-btn-color: var(--cream); --bs-btn-bg: var(--rose); --bs-btn-border-color: var(--rose); --bs-btn-hover-color: var(--cream); --bs-btn-hover-bg: var(--rose-dark); --bs-btn-hover-border-color: var(--rose-dark); --bs-btn-active-color: var(--cream); --bs-btn-active-bg: var(--rose-dark); --bs-btn-active-border-color: var(--rose-dark); --bs-btn-disabled-bg: var(--muted); --bs-btn-disabled-border-color: var(--muted); --bs-btn-disabled-color: var(--cream); }
+.btn-brand-outline { --bs-btn-color: var(--rose); --bs-btn-border-color: var(--rose); --bs-btn-hover-color: var(--rose-dark); --bs-btn-hover-bg: var(--blush); --bs-btn-hover-border-color: var(--rose-dark); --bs-btn-active-color: var(--rose-dark); --bs-btn-active-bg: var(--blush); --bs-btn-active-border-color: var(--rose-dark); }
+
+/* Hero: tagline and the owner's logo */
+.tagline { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; color: var(--muted); }
+.hero-logo { max-width: 340px; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); }
+
+/* Sections and cards: flat blush cards with a thin outline, thin lines between sections */
+.section { border-top: 1px solid var(--line); }
+.card { --bs-card-bg: var(--blush); --bs-card-border-color: var(--line); --bs-card-border-radius: 6px; }
+.list-group { --bs-list-group-bg: transparent; --bs-list-group-border-color: var(--line); --bs-list-group-color: var(--ink); }
+.amount { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--ink) !important; }
+
+/* Order helper (#order-helper): form fields use the cream background and rose focus */
+.form-control, .form-select { min-height: 44px; background-color: var(--cream); border-color: var(--line); color: var(--ink); }
+.form-control:focus, .form-select:focus { border-color: var(--rose); box-shadow: 0 0 0 0.25rem rgba(165, 82, 79, 0.25); }
+
+/* Footer: shop name and place */
+#footer { border-top: 1px solid var(--line); color: var(--muted); }
+
+/* Small screens: one rule for screens narrower than 700px (Bootstrap's grid and menu button do the rest) */
+@media (max-width: 700px) {
+  .display-3 { font-size: 2.75rem; }
+  .section { padding-top: 40px !important; padding-bottom: 40px !important; }
+}
+
+/* Reduced motion: turns off colour fades for people who ask for less movement */
+@media (prefers-reduced-motion: reduce) {
+  a, .btn { transition: none; }
+}
+
+/* Menu photos: every photo has the same portrait shape */
+.menu-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+
+/* Enquiry tray: small buttons and quantity boxes */
+.btn-sm { min-height: 44px; padding: 0 16px; font-size: 1rem; }
+.qty-input { width: 80px; }
